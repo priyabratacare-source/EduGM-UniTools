@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14213d">
+<title>Resistor Colour Code Simulator</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e2e8f0;--white:#fff;--green:#138a54;--red:#d14343}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#14213d,#234b82);color:white;padding:25px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#dbeafe}
+main{max-width:1050px;margin:20px auto;padding:0 14px 36px}
+.tabs{display:flex;gap:8px;margin-bottom:15px}.tab{border:0;border-radius:10px;padding:12px 18px;background:#dce5f3;color:#19304f;font-weight:700;cursor:pointer;flex:1}.tab.active{background:var(--blue);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #1d355710}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:16px 0 8px}.muted,.hint{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+select,button{font:inherit}select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#172033}
+.band-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.band-control{min-width:0}.band-control select{padding:10px 7px}
+.resistor-wrap{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:18px 8px;margin:14px 0;text-align:center;overflow:hidden}
+svg{max-width:100%;height:auto}.res-body{fill:#e9d8b5;stroke:#b99b6a;stroke-width:2}
+.value{font-size:clamp(24px,4vw,34px);font-weight:800;color:#123d78;margin:5px 0}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#e8eef8;color:#1e3a5f}.btn.dark{background:#25364f}.btn:disabled{opacity:.5;cursor:not-allowed}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.result-box{background:#f4f7fc;border-radius:10px;padding:11px}.result-box small{display:block;color:var(--muted)}.result-box strong{font-size:17px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{background:#f5f7fb}
+.table-wrap{overflow-x:auto}
+.hidden{display:none!important}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+.question{font-size:20px;font-weight:800;margin:16px 0}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{border:2px solid var(--line);background:white;border-radius:11px;padding:13px;text-align:left;cursor:pointer;font-weight:700;min-height:56px;color:var(--ink)}
+.option:hover{border-color:#93b4ef}.option.correct{border-color:#15945b;background:#e9f8f0}.option.wrong{border-color:#d14343;background:#fff0f0}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;font-weight:700}.feedback.good{background:#e8f8ef;color:#126b43}.feedback.bad{background:#fff0f0;color:#a52b2b}
+.score{font-size:24px;font-weight:800;color:#174b8b}
+.color-dot{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;border:1px solid #aaa;margin-right:5px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+@media(max-width:650px){main{padding:0 10px 25px}.panel{padding:14px}.grid{grid-template-columns:1fr}.band-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.result-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.tab{padding:11px 7px;font-size:14px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<header><h1>Resistor Colour Code Simulator</h1><p>Choose resistor bands, calculate the resistance, and practise with a 4-option quiz.</p></header>
+<main>
+<div class="tabs">
+ <button class="tab active" id="simTab" onclick="showTab('sim')">Colour Simulator</button>
+ <button class="tab" id="quizTab" onclick="showTab('quiz')">Random Guess Quiz</button>
+</div>
+
+<section id="simulator">
+ <div class="panel">
+  <h2>1. Select resistor type and colours</h2>
+  <p class="muted">Choose each band colour from the lists. The resistor drawing and calculated value update automatically.</p>
+  <div class="grid">
+   <div><label for="bandType">Resistor type</label><select id="bandType" onchange="changeType()"><option value="4">4-band resistor</option><option value="5">5-band resistor</option></select></div>
+   <div><label>How to read</label><div class="hint">Read from the side where the bands are closer together. The tolerance band is usually separated.</div></div>
+  </div>
+  <div class="resistor-wrap">
+   <svg id="resistorSvg" viewBox="0 0 520 130" role="img" aria-label="Resistor showing selected colour bands">
+    <path d="M10 65 H112 M408 65 H510" stroke="#9ca3af" stroke-width="7" stroke-linecap="round"/>
+    <path class="res-body" d="M112 38 Q95 65 112 92 L408 92 Q425 65 408 38 Z"/>
+    <g id="bands"></g>
+   </svg>
+   <div class="value" id="mainValue">1 kΩ ±5%</div>
+   <div class="muted" id="rangeValue">Tolerance range: 950 Ω to 1.05 kΩ</div>
+  </div>
+  <div class="band-controls" id="bandControls"></div>
+ </div>
+ <div class="panel">
+  <h2>2. Calculation steps</h2>
+  <div class="result-grid">
+   <div class="result-box"><small>Significant digits</small><strong id="digits">10</strong></div>
+   <div class="result-box"><small>Multiplier</small><strong id="multiplier">×100</strong></div>
+   <div class="result-box"><small>Tolerance</small><strong id="tolerance">±5%</strong></div>
+  </div>
+  <h3>Step-by-step calculation</h3>
+  <p id="calculation">10 × 100 = 1,000 Ω = 1 kΩ</p>
+  <p class="muted" id="stepExplain">First two bands give the digits. The third band gives the multiplier. The fourth band gives tolerance.</p>
+  <h3>Selected band table</h3>
+  <div class="table-wrap"><table><thead><tr><th>Band</th><th>Colour</th><th>Meaning</th><th>Value</th></tr></thead><tbody id="bandTable"></tbody></table></div>
+ </div>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="panel">
+  <div class="quiz-top"><span id="quizCount">Question 1</span><span id="quizScore">Score: 0</span></div>
+  <div class="resistor-wrap"><svg id="quizSvg" viewBox="0 0 520 130" role="img" aria-label="Random resistor colour bands"><path d="M10 65 H112 M408 65 H510" stroke="#9ca3af" stroke-width="7" stroke-linecap="round"/><path class="res-body" d="M112 38 Q95 65 112 92 L408 92 Q425 65 408 38 Z"/><g id="quizBands"></g></svg></div>
+  <div class="question">What is the resistance value of this resistor?</div>
+  <p class="muted" id="quizHint">Select the correct answer from the four options.</p>
+  <div class="options" id="quizOptions"></div>
+  <div id="quizFeedback" class="hidden"></div>
+  <div class="actions">
+   <button class="btn" id="nextQuestion" onclick="nextQuiz()" disabled>Next Question</button>
+   <button class="btn secondary" onclick="newQuiz()">New Quiz</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Quiz instructions</h2>
+  <p class="muted">Each question shows a randomly generated 4-band or 5-band resistor. Choose one of four values. You get instant feedback, the correct answer, and a short calculation. Each correct answer earns 1 mark.</p>
+  <div class="score" id="finalScore"></div>
+ </div>
+</section>
+
+<div class="panel">
+ <h2>Resistor colour code reference table</h2>
+ <p class="muted">Digit colours are used for significant figures. Multiplier and tolerance values are shown in their columns.</p>
+ <div class="table-wrap"><table><thead><tr><th>Colour</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th></tr></thead><tbody id="referenceTable"></tbody></table></div>
+</div>
+</main>
+<footer>Educational simulator · Resistance values are calculated using the standard resistor colour code.</footer>
+<script>
+const C=[
+ {name:'Black',hex:'#171717',digit:0,mult:1,tol:null},
+ {name:'Brown',hex:'#8b4513',digit:1,mult:10,tol:1},
+ {name:'Red',hex:'#e32636',digit:2,mult:100,tol:2},
+ {name:'Orange',hex:'#f28c28',digit:3,mult:1000,tol:null},
+ {name:'Yellow',hex:'#f5d328',digit:4,mult:10000,tol:null},
+ {name:'Green',hex:'#16834a',digit:5,mult:100000,tol:0.5},
+ {name:'Blue',hex:'#1769d2',digit:6,mult:1000000,tol:0.25},
+ {name:'Violet',hex:'#8b4bb8',digit:7,mult:10000000,tol:0.1},
+ {name:'Grey',hex:'#888888',digit:8,mult:100000000,tol:0.05},
+ {name:'White',hex:'#f8f8f8',digit:9,mult:1000000000,tol:null},
+ {name:'Gold',hex:'#d4af37',digit:null,mult:0.1,tol:5},
+ {name:'Silver',hex:'#bfc5cc',digit:null,mult:0.01,tol:10}
+];
+const defaultBands=[1,0,1,10,0]; // brown-black-brown-gold, first 4 used
+let type=4, selected=[1,0,1,10,0], quiz={bands:[],type:4,answer:0,score:0,count:0,locked:false};
+const $=id=>document.getElementById(id);
+function showTab(which){$('simulator').classList.toggle('hidden',which!=='sim');$('quiz').classList.toggle('hidden',which!=='quiz');$('simTab').classList.toggle('active',which==='sim');$('quizTab').classList.toggle('active',which==='quiz');if(which==='quiz'&&!quiz.bands.length)newQuiz()}
+function changeType(){type=+$('bandType').value;selected=type===4?[1,0,1,10,0]:[1,0,0,1,0];buildControls();renderSimulator()}
+function allowed(i){if((type===4&&i===2)||(type===5&&i===3))return C.filter(x=>x.mult!==null);if(i===type-1)return C.filter(x=>x.tol!==null);return C.filter(x=>x.digit!==null)}
+function buildControls(){let names=type===4?['1st digit','2nd digit','Multiplier','Tolerance']:['1st digit','2nd digit','3rd digit','Multiplier','Tolerance'];$('bandControls').innerHTML='';names.forEach((name,i)=>{let wrap=document.createElement('div');wrap.className='band-control';let lab=document.createElement('label');lab.textContent=name;lab.htmlFor='band'+i;let sel=document.createElement('select');sel.id='band'+i;allowed(i).forEach(c=>{let opt=document.createElement('option');opt.value=C.indexOf(c);opt.textContent=c.name;sel.appendChild(opt)});sel.value=selected[i];sel.onchange=()=>{selected[i]=+sel.value;renderSimulator()};wrap.append(lab,sel);$('bandControls').appendChild(wrap)})}
+function calc(b,t){let n=t===4?2:3;let digits=b.slice(0,n).reduce((v,i)=>v*10+C[i].digit,0);let mult=C[b[n]].mult;let ohms=digits*mult;let tol=C[b[t-1]].tol;return {digits,mult,ohms,tol}}
+function fmt(v){if(v>=1e6)return trim(v/1e6)+' MΩ';if(v>=1e3)return trim(v/1e3)+' kΩ';if(v<1)return trim(v*1000)+' mΩ';return trim(v)+' Ω'}
+function trim(v){return Number(v.toPrecision(4)).toString()}
+function multFmt(v){return '×'+(v<1?trim(v):v.toLocaleString('en-US'))}
+function drawBands(groupId,b,t){let g=$(groupId);g.innerHTML='';let n=t, total=t===4?4:5;let start=t===4?185:165, gap=t===4?48:43;for(let i=0;i<total;i++){let idx=b[i],col=C[idx];let x=start+i*gap;let r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',x);r.setAttribute('y',36);r.setAttribute('width',t===4?17:15);r.setAttribute('height',58);r.setAttribute('rx',2);r.setAttribute('fill',col.hex);r.setAttribute('stroke','#555');r.setAttribute('stroke-width','.8');g.appendChild(r)}}
+function renderSimulator(){drawBands('bands',selected,type);let r=calc(selected,type),low=r.ohms*(1-r.tol/100),high=r.ohms*(1+r.tol/100);$('mainValue').textContent=fmt(r.ohms)+' ±'+r.tol+'%';$('rangeValue').textContent='Tolerance range: '+fmt(low)+' to '+fmt(high);$('digits').textContent=r.digits;$('multiplier').textContent=multFmt(r.mult);$('tolerance').textContent='±'+r.tol+'%';$('calculation').textContent=(type===4?selected.slice(0,2):selected.slice(0,3)).map(i=>C[i].digit).join('')+' × '+r.mult+' = '+r.ohms.toLocaleString('en-US')+' Ω = '+fmt(r.ohms);$('stepExplain').textContent=type===4?'Bands 1 and 2 give the two significant digits. Band 3 multiplies those digits. Band 4 gives the tolerance.':'Bands 1, 2 and 3 give the three significant digits. Band 4 multiplies those digits. Band 5 gives the tolerance.';let rows='';let labels=type===4?['1st digit','2nd digit','Multiplier','Tolerance']:['1st digit','2nd digit','3rd digit','Multiplier','Tolerance'];selected.slice(0,type).forEach((idx,i)=>{let c=C[idx],v=i<type-(1)?(i===(type-2)?multFmt(c.mult):c.digit):'±'+c.tol+'%';rows+=`<tr><td>${labels[i]}</td><td><span class="color-dot" style="background:${c.hex}"></span>${c.name}</td><td>${labels[i]}</td><td>${v}</td></tr>`});$('bandTable').innerHTML=rows}
+function buildReference(){let rows='';C.forEach(c=>{rows+=`<tr><td><span class="color-dot" style="background:${c.hex}"></span>${c.name}</td><td>${c.digit===null?'—':c.digit}</td><td>${c.mult===null?'—':multFmt(c.mult)}</td><td>${c.tol===null?'—':'±'+c.tol+'%'}</td></tr>`});$('referenceTable').innerHTML=rows}
+function randomBand(t){let b=[];let n=t===4?2:3;for(let i=0;i<n;i++)b.push(Math.floor(Math.random()*10));let multChoices=C.map((c,i)=>c.mult!==null?i:-1).filter(i=>i>=0);b.push(multChoices[Math.floor(Math.random()*multChoices.length)]);let tolChoices=C.map((c,i)=>c.tol!==null?i:-1).filter(i=>i>=0);b.push(tolChoices[Math.floor(Math.random()*tolChoices.length)]);return b}
+function newQuiz(){quiz.type=Math.random()<.5?4:5;quiz.bands=randomBand(quiz.type);quiz.locked=false;quiz.count++;$('quizCount').textContent='Question '+quiz.count+' · '+quiz.type+'-band';$('quizScore').textContent='Score: '+quiz.score;$('quizFeedback').className='hidden';$('quizFeedback').textContent='';$('nextQuestion').disabled=true;$('finalScore').textContent='';drawBands('quizBands',quiz.bands,quiz.type);let correct=calc(quiz.bands,quiz.type).ohms;let values=[correct];while(values.length<4){let factor=[.1,.2,.5,2,5,10,20][Math.floor(Math.random()*7)];let v=correct*factor;if(v>0&&!values.some(x=>Math.abs(x-v)<Math.max(1,Math.abs(v)*.000001)))values.push(v)}values.sort(()=>Math.random()-.5);quiz.answer=values.findIndex(v=>v===correct);$('quizOptions').innerHTML='';values.forEach((v,i)=>{let btn=document.createElement('button');btn.className='option';btn.textContent=String.fromCharCode(65+i)+'.  '+fmt(v);btn.onclick=()=>chooseAnswer(i,values,btn);$('quizOptions').appendChild(btn)});$('quizHint').textContent='Identify the colour bands, calculate the value, and select one option.'}
+function chooseAnswer(i,values){if(quiz.locked)return;quiz.locked=true;let correct=i===quiz.answer;if(correct)quiz.score++;[...$('quizOptions').children].forEach((btn,j)=>{btn.disabled=true;if(j===quiz.answer)btn.classList.add('correct');else if(j===i)btn.classList.add('wrong')});let r=calc(quiz.bands,quiz.type);let digits=quiz.bands.slice(0,quiz.type-2).map(x=>C[x].digit).join('');$('quizFeedback').className='feedback '+(correct?'good':'bad');$('quizFeedback').innerHTML=(correct?'Correct! +1 mark.':'Not quite. The correct answer is '+fmt(r.ohms)+'.')+'<br>Calculation: '+digits+' × '+r.mult+' = '+r.ohms.toLocaleString('en-US')+' Ω = '+fmt(r.ohms)+' (±'+r.tol+'%).';$('quizScore').textContent='Score: '+quiz.score;$('nextQuestion').disabled=false}
+function nextQuiz(){if(!quiz.locked)return;$('finalScore').textContent='Current score: '+quiz.score+' / '+quiz.count;newQuiz()}
+buildControls();renderSimulator();buildReference();newQuiz();
+</script>
+</body>
+</html>
