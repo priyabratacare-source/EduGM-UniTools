@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,11 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Privacy Policy | EduGM UniTools</title>
-    <meta name="description" content="Read the privacy policy of EduGM UniTools — a privacy-first platform where PDF and academic tools run locally in your browser. Learn how camera and gallery permissions are handled.">
+
+    <meta name="description" content="Read the Privacy Policy of EduGM UniTools. Learn how we handle personal information, browser-based PDF processing, academic tools, camera permissions, cookies and third-party services.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ffffff">
 
     <style>
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
@@ -19,7 +29,6 @@
             line-height: 1.8;
         }
 
-        /* Header */
         header {
             background: #ffffff;
             border-bottom: 1px solid #e5e7eb;
@@ -28,6 +37,7 @@
             top: 0;
             z-index: 1000;
         }
+
         .header-container {
             max-width: 1150px;
             margin: auto;
@@ -36,6 +46,7 @@
             justify-content: space-between;
             gap: 20px;
         }
+
         .brand {
             text-decoration: none;
             color: #111827;
@@ -43,20 +54,25 @@
             font-weight: bold;
             white-space: nowrap;
         }
-        .brand span { font-weight: normal; }
+
+        .brand span {
+            font-weight: normal;
+        }
+
         nav {
             display: flex;
             align-items: center;
             gap: 24px;
             flex-wrap: wrap;
         }
+
         nav a {
             color: #333333;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
-            transition: color 0.2s ease;
         }
+
         nav a:hover,
         nav a.active {
             color: #000000;
@@ -64,23 +80,30 @@
             text-underline-offset: 6px;
         }
 
-        /* Page heading */
         .hero {
             text-align: center;
-            padding: 45px 20px 25px;
+            padding: 48px 20px 30px;
             background: #fafafa;
             border-bottom: 1px solid #eeeeee;
         }
-        .hero h1 { font-size: 32px; margin: 0 0 8px; }
-        .hero p { margin: 0; color: #666666; font-size: 15px; }
 
-        /* Callout badge */
+        .hero h1 {
+            font-size: 34px;
+            margin: 0 0 8px;
+        }
+
+        .hero p {
+            margin: 0;
+            color: #666666;
+            font-size: 15px;
+        }
+
         .local-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 14px;
-            padding: 8px 14px;
+            margin-top: 16px;
+            padding: 8px 15px;
             border-radius: 999px;
             background: #e7f8ef;
             color: #128657;
@@ -88,27 +111,49 @@
             font-weight: 700;
         }
 
-        /* Main content */
         main {
             max-width: 900px;
             margin: auto;
-            padding: 30px 24px 45px;
+            padding: 35px 24px 55px;
         }
+
         .updated {
             color: #666666;
             font-size: 14px;
             margin-bottom: 25px;
         }
-        h2 { font-size: 21px; margin-top: 32px; margin-bottom: 8px; }
-        h3 { font-size: 17px; margin-top: 20px; }
-        p { margin: 12px 0; }
-        ul { padding-left: 25px; }
-        li { margin-bottom: 7px; }
-        a { overflow-wrap: anywhere; }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 34px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        h3 {
+            font-size: 17px;
+            margin-top: 20px;
+        }
+
+        p {
+            margin: 12px 0;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            overflow-wrap: anywhere;
+        }
 
         .contact-box {
             border: 1px solid #e5e7eb;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 20px;
             margin-top: 20px;
             background: #fafafa;
@@ -118,52 +163,98 @@
             border-left: 4px solid #159b69;
             background: #f2fbf7;
             border-radius: 8px;
-            padding: 16px 18px;
-            margin: 18px 0;
+            padding: 17px 18px;
+            margin: 20px 0;
         }
-        .info-box strong { color: #128657; }
 
-        /* Footer */
+        .info-box strong {
+            color: #128657;
+        }
+
         footer {
             background: #f8f8f8;
             border-top: 1px solid #e5e7eb;
-            padding: 30px 20px 20px;
+            padding: 32px 20px 22px;
             text-align: center;
         }
-        .footer-brand { font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
         .footer-links {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px 24px;
-            margin: 15px 0;
+            margin: 18px 0;
         }
+
         .footer-links a {
             color: #333333;
             font-size: 14px;
             text-decoration: none;
         }
-        .footer-links a:hover { text-decoration: underline; }
-        .copyright { font-size: 14px; margin-top: 18px; }
-        .footer-note { color: #666666; font-size: 13px; margin: 5px 0; }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .footer-note {
+            color: #666666;
+            font-size: 13px;
+            margin: 6px 0;
+        }
 
         @media (max-width: 700px) {
-            header { padding: 16px 20px; position: static; }
-            .header-container { flex-direction: column; text-align: center; gap: 14px; }
-            nav { justify-content: center; gap: 12px 18px; }
-            .hero { padding: 32px 16px 22px; }
-            .hero h1 { font-size: 27px; }
-            main { padding: 24px 18px 35px; }
-            h2 { font-size: 19px; }
+            header {
+                padding: 16px 20px;
+                position: static;
+            }
+
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 14px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .hero {
+                padding: 35px 16px 25px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            main {
+                padding: 25px 18px 40px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Website Header -->
+    <!-- HEADER -->
     <header>
         <div class="header-container">
+
             <a class="brand" href="index.html">
                 EduGM <span>UniTools</span>
             </a>
@@ -174,201 +265,417 @@
                 <a href="contact.html">Contact Us</a>
                 <a class="active"
                    href="privacy-policy.html"
-                   aria-current="page">Privacy Policy</a>
+                   aria-current="page">
+                    Privacy Policy
+                </a>
             </nav>
+
         </div>
     </header>
 
-    <!-- Page Heading -->
+    <!-- PAGE INTRODUCTION -->
     <section class="hero">
+
         <h1>Privacy Policy</h1>
-        <p>Your privacy matters to EduGM UniTools.</p>
+
+        <p>
+            Transparency, security and respect for your privacy.
+        </p>
+
         <span class="local-badge">
-            <i>🔒</i> All PDF &amp; academic tools run locally in your browser
+            🔒 Privacy-conscious browser-based processing
         </span>
+
     </section>
 
-    <!-- Privacy Policy Content -->
+    <!-- POLICY CONTENT -->
     <main>
+
         <p class="updated">
-            <strong>Last Updated:</strong> November 14, 2026 &middot;
-            <strong>Updated by:</strong> EduGM UniTools Admin
+            <strong>Last Updated:</strong> December 21, 2026
+            &middot;
+            <strong>Policy:</strong> Website and Mobile Application
         </p>
 
         <h2>1. Introduction</h2>
+
         <p>
             Welcome to EduGM UniTools. We provide educational calculators,
-            academic utilities and PDF tools designed to support students
-            and learners on our website and mobile app. This Privacy Policy
-            explains how information may be collected, used and protected
-            when you use our services.
+            academic utilities and PDF tools designed to support students,
+            teachers and learners through our website and mobile application.
+        </p>
+
+        <p>
+            This Privacy Policy explains what information may be collected,
+            how it may be used, how it is protected and what choices are
+            available to users when accessing our services.
         </p>
 
         <div class="info-box">
-            <strong>Privacy-first by design:</strong> Our PDF tools and
-            academic calculators process your files and inputs
-            <strong>locally on your device</strong> — inside your browser or app.
-            Your PDFs, images and entered data are <strong>never uploaded</strong>
-            to our servers.
+            <strong>Our privacy approach:</strong>
+            Our browser-based PDF and academic tools are designed to process
+            files and calculator inputs locally on your device wherever the
+            relevant feature supports local processing. Such files and inputs
+            are not intentionally uploaded to our servers by those local tools.
         </div>
 
-        <h2>2. Information We Collect</h2>
+        <h2>2. Information We May Collect</h2>
+
         <p>
-            Depending on the features you use, information may include
-            details you voluntarily provide, such as your name, email
-            address, feedback or support messages. Technical information,
-            such as browser type, device details and server logs, may also
-            be processed by our hosting or technical service providers.
+            Depending on how you use our website or application, the following
+            categories of information may be processed:
         </p>
 
-        <h2>3. Information Entered into Tools — Processed Locally</h2>
-        <p>
-            Information entered into a calculator or uploaded into a PDF
-            tool is processed <strong>directly in your browser or app</strong>.
-            This includes:
-        </p>
         <ul>
-            <li>PDF files you merge, split, compress, organize or convert.</li>
-            <li>Images you scan, compress or convert to PDF.</li>
-            <li>Marks, grades, percentages and other calculator inputs.</li>
+            <li>
+                <strong>Contact information:</strong>
+                Name, email address and information voluntarily submitted
+                through contact or feedback forms.
+            </li>
+
+            <li>
+                <strong>Technical information:</strong>
+                Browser type, operating system, device information,
+                IP address and server logs.
+            </li>
+
+            <li>
+                <strong>Usage information:</strong>
+                Basic information about website visits, feature usage
+                and technical performance, where analytics are enabled.
+            </li>
+
+            <li>
+                <strong>Support information:</strong>
+                Information contained in messages or requests sent to us.
+            </li>
         </ul>
+
         <p>
-            These files and inputs stay on your device and are not
-            transmitted to our servers. Please still avoid entering
-            passwords, banking details, government identification numbers
-            or confidential information into general-purpose educational
-            tools.
+            We do not intentionally request sensitive personal information
+            for ordinary educational calculations or PDF operations.
         </p>
 
-        <h2>4. Camera and Device Permissions (Scan to PDF)</h2>
+        <h2>3. PDF Files and Academic Tool Inputs</h2>
+
         <p>
-            Some tools — such as <strong>Scan to PDF</strong> — let you capture
-            pages using your device's camera or pick images from your
-            gallery. To use these features, your browser or app may ask
-            for permission to access:
+            Our browser-based PDF and academic tools are designed to perform
+            processing directly on your device.
         </p>
+
+        <p>Examples include:</p>
+
         <ul>
-            <li><strong>Camera:</strong> to capture photos of documents for scanning.</li>
-            <li><strong>Photo Gallery / Files:</strong> to select existing images to convert.</li>
+            <li>PDF merging, splitting and organizing.</li>
+            <li>PDF compression and supported document conversions.</li>
+            <li>Image scanning and image-to-PDF conversion.</li>
+            <li>Academic calculators and percentage calculations.</li>
+            <li>Marks, grades and other educational calculations.</li>
         </ul>
+
         <p>
-            These permissions are requested only when you choose to use the
-            feature. Images captured or selected are processed
-            <strong>locally on your device</strong> and are not uploaded to
-            our servers. You can revoke these permissions at any time from
-            your browser or app settings — doing so will only disable the
-            camera/gallery features, not the rest of the website or app.
+            When a feature operates entirely locally, the selected files
+            and entered values are processed within your browser or application
+            rather than transmitted to our servers.
+        </p>
+
+        <p>
+            Please note that external services, online features or future
+            features may operate differently. Their data practices will
+            depend on the relevant feature and will be explained where
+            applicable.
+        </p>
+
+        <p>
+            Avoid entering passwords, banking information, government
+            identification numbers or confidential documents into
+            general-purpose educational tools.
+        </p>
+
+        <h2>4. Camera, Gallery and Device Permissions</h2>
+
+        <p>
+            Certain features, such as Scan to PDF, may require access to
+            device functionality.
+        </p>
+
+        <h3>Camera Permission</h3>
+
+        <p>
+            Camera access may be requested when you choose to capture
+            document images using the scanning feature.
+        </p>
+
+        <h3>Gallery and File Access</h3>
+
+        <p>
+            Access may be requested when you select existing images or
+            documents from your device.
+        </p>
+
+        <p>
+            These permissions are intended to be requested only when
+            necessary for the selected feature. Files selected for local
+            processing remain on your device unless a feature explicitly
+            requires transmission to an external service.
+        </p>
+
+        <p>
+            You can manage or revoke permissions through your browser
+            or device settings. Revoking a permission may disable the
+            associated feature.
         </p>
 
         <h2>5. How We Use Information</h2>
+
+        <p>
+            Information collected through our services may be used for:
+        </p>
+
         <ul>
-            <li>To provide and operate educational and PDF tools.</li>
-            <li>To respond to enquiries and feedback.</li>
-            <li>To improve website and app performance and usability.</li>
-            <li>To troubleshoot technical problems.</li>
-            <li>To maintain website and app security and prevent misuse.</li>
-            <li>To comply with applicable legal requirements.</li>
+            <li>Providing educational tools and services.</li>
+            <li>Responding to enquiries and support requests.</li>
+            <li>Maintaining and improving website functionality.</li>
+            <li>Diagnosing errors and technical issues.</li>
+            <li>Protecting our website and application against misuse.</li>
+            <li>Maintaining service reliability and security.</li>
+            <li>Meeting applicable legal obligations.</li>
         </ul>
 
-        <h2>6. Cookies and Third-Party Services</h2>
+        <h2>6. Cookies and Similar Technologies</h2>
+
         <p>
-            Our website, app or their service providers may use cookies or
-            similar technologies where enabled. Hosting, security,
-            analytics or other third-party services may process technical
-            information as needed to provide their services. Their own
-            privacy policies may also apply. Third-party libraries loaded
-            in your browser (such as PDF processing libraries) run locally
-            and do not receive your files.
+            Our website or its service providers may use cookies,
+            local storage or similar technologies where enabled.
         </p>
 
-        <h2>7. Data Sharing and Security</h2>
         <p>
-            Because PDF files, images and calculator inputs are processed
-            locally, they are not shared with us. Information may be shared
-            with service providers only when necessary to operate the
-            website or app, or when disclosure is required or permitted by
-            applicable law. We aim to use reasonable measures to protect
-            information, but no online system can guarantee absolute
-            security.
+            These technologies may be used to support website functionality,
+            remember preferences, maintain security or understand website
+            performance.
         </p>
 
-        <h2>8. Data Retention and Your Rights</h2>
         <p>
-            Locally processed files and inputs are not retained by us after
-            you close the tool or refresh the page. Any information you send
-            us (such as support emails) may be retained for as long as
-            reasonably necessary for its intended purpose or as required by
-            law. Depending on applicable law, you may request access to,
-            correction of or deletion of your personal information.
+            You can manage cookies through your browser settings.
+            Disabling certain cookies may affect some website features.
         </p>
 
-        <h2>9. Children's Privacy</h2>
+        <h2>7. Third-Party Services</h2>
+
         <p>
-            EduGM UniTools provides educational resources that may be used
-            by students. We aim to handle personal information responsibly
-            and follow applicable requirements concerning children and
-            parental consent.
+            Certain parts of our website or application may rely on
+            third-party services, including:
         </p>
 
-        <h2>10. External Links</h2>
+        <ul>
+            <li>Website hosting and infrastructure providers.</li>
+            <li>Security and performance services.</li>
+            <li>Analytics providers, if enabled.</li>
+            <li>External libraries and software dependencies.</li>
+            <li>External websites linked from our platform.</li>
+        </ul>
+
         <p>
-            Our website or app may link to external websites and educational
-            resources. We do not control their content or privacy practices.
-            Please review the relevant policies before providing information
-            to an external service.
+            Such providers may process technical information necessary
+            to provide their services. Their own privacy policies and
+            terms may also apply.
         </p>
 
-        <h2>11. Educational Disclaimer</h2>
         <p>
-            Our tools are intended to assist with academic calculations,
-            document handling and general educational activities. Always
-            verify important results with your university or another
-            official source. EduGM UniTools should not be assumed to be
-            affiliated with or endorsed by a university unless expressly
-            authorized.
+            Third-party libraries used for local PDF processing do not
+            automatically receive your documents merely because they
+            are loaded by your browser. Actual data handling depends
+            on the implementation of the relevant feature.
         </p>
 
-        <h2>12. Changes to This Policy</h2>
+        <h2>8. Data Sharing and Disclosure</h2>
+
         <p>
-            We may update this Privacy Policy as our services or legal
-            requirements change. Updated versions will be published on
-            this page with a revised date.
+            We do not sell users' personal information.
         </p>
 
-        <h2>13. Contact Us</h2>
         <p>
-            For privacy questions, support or requests, please contact us
-            using the email address below.
+            Information may be disclosed in limited circumstances:
+        </p>
+
+        <ul>
+            <li>To service providers when required to operate our services.</li>
+            <li>When required by applicable law or a lawful request.</li>
+            <li>To investigate security incidents or prevent misuse.</li>
+            <li>With user consent where appropriate.</li>
+        </ul>
+
+        <p>
+            We aim to limit disclosures to what is reasonably necessary
+            for the relevant purpose.
+        </p>
+
+        <h2>9. Data Security</h2>
+
+        <p>
+            We aim to use reasonable technical and organizational
+            measures to protect information handled through our services.
+        </p>
+
+        <p>
+            However, no website, application, network or electronic
+            storage system can guarantee complete security.
+        </p>
+
+        <p>
+            Users should also take reasonable precautions when accessing
+            our services, including using updated browsers and protecting
+            their devices.
+        </p>
+
+        <h2>10. Data Retention</h2>
+
+        <p>
+            Files and inputs processed entirely locally are not retained
+            on our servers through that processing.
+        </p>
+
+        <p>
+            Information voluntarily submitted through contact forms
+            or support communications may be retained for as long as
+            reasonably necessary to respond to the request, maintain
+            relevant records or comply with applicable law.
+        </p>
+
+        <h2>11. Your Privacy Rights</h2>
+
+        <p>
+            Subject to applicable law, users may request:
+        </p>
+
+        <ul>
+            <li>Information about personal data handled by us.</li>
+            <li>Correction of inaccurate personal information.</li>
+            <li>Deletion of eligible personal information.</li>
+            <li>Withdrawal of consent where processing relies on consent.</li>
+            <li>Information about relevant data-processing practices.</li>
+        </ul>
+
+        <p>
+            To submit a privacy-related request, contact us using
+            the details provided in Section 15.
+        </p>
+
+        <h2>12. Children's Privacy</h2>
+
+        <p>
+            EduGM UniTools provides educational services that may be
+            used by students, including younger learners.
+        </p>
+
+        <p>
+            We aim to handle personal information responsibly and
+            comply with applicable requirements relating to children
+            and parental consent.
+        </p>
+
+        <p>
+            Parents or legal guardians who believe that a child has
+            provided personal information inappropriately may contact
+            us to request assistance.
+        </p>
+
+        <h2>13. External Links</h2>
+
+        <p>
+            Our website or application may contain links to third-party
+            websites, educational resources or external services.
+        </p>
+
+        <p>
+            We do not control those websites or their privacy practices.
+            Users should review the relevant privacy policies before
+            sharing information with external services.
+        </p>
+
+        <h2>14. Policy Updates and Educational Disclaimer</h2>
+
+        <p>
+            We may update this Privacy Policy to reflect changes in
+            our services, technology or applicable legal requirements.
+            Updated versions will be published on this page with a
+            revised date.
+        </p>
+
+        <p>
+            Our educational tools are intended to provide general
+            assistance with academic calculations, document handling
+            and learning activities. Users should independently verify
+            important academic results with their institution or
+            another official source.
+        </p>
+
+        <p>
+            EduGM UniTools should not be considered affiliated with
+            or endorsed by any university or educational institution
+            unless expressly authorized.
+        </p>
+
+        <h2>15. Contact and Privacy Requests</h2>
+
+        <p>
+            For questions regarding this Privacy Policy, personal
+            information, support or privacy-related requests,
+            please contact us.
         </p>
 
         <div class="contact-box">
-            <p><strong>Platform:</strong> EduGM UniTools (Website &amp; App)</p>
+
+            <p>
+                <strong>Platform:</strong>
+                EduGM UniTools
+            </p>
+
+            <p>
+                <strong>Services:</strong>
+                Website and Mobile Application
+            </p>
+
             <p>
                 <strong>Email:</strong>
                 <a href="mailto:admin@codebihin.in">
                     admin@codebihin.in
                 </a>
             </p>
+
             <p>
-                Please use the subject
-                <strong>Privacy Request</strong> for privacy-related enquiries.
+                <strong>Subject:</strong>
+                Privacy Request
             </p>
+
+            <p>
+                Please include sufficient details to help us understand
+                and respond to your request.
+            </p>
+
         </div>
+
     </main>
 
-    <!-- Website Footer -->
+    <!-- FOOTER -->
     <footer>
-        <div class="footer-brand">EduGM UniTools</div>
+
+        <div class="footer-brand">
+            EduGM UniTools
+        </div>
 
         <p class="footer-note">
-            Educational calculators, PDF tools and academic utilities for students.
+            Educational calculators, PDF tools and academic utilities
+            for students.
         </p>
 
         <nav class="footer-links" aria-label="Footer navigation">
+
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact Us</a>
             <a href="privacy-policy.html">Privacy Policy</a>
+
         </nav>
 
         <p class="copyright">
@@ -385,15 +692,19 @@
         </p>
 
         <p class="footer-note">
-            All rights are reserved to their respective owners.
-            Third-party content remains the property of its respective owners.
+            Third-party content and trademarks remain the property
+            of their respective owners.
         </p>
 
         <p class="footer-note">
             Contact:
-            <a href="mailto:admin@codebihin.in">admin@codebihin.in</a>
+            <a href="mailto:admin@codebihin.in">
+                admin@codebihin.in
+            </a>
         </p>
+
     </footer>
 
 </body>
 </html>
+```
